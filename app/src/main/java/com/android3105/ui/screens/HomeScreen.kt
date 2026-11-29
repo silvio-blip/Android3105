@@ -141,7 +141,7 @@ fun FeatureCard(
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
-                overflow = androidx.compose.ui.text.TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis
             )
             if (!feature.available) {
                 Text(

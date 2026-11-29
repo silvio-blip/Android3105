@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.minWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -84,7 +83,7 @@ fun BuildPropScreen(viewModel: BuildPropViewModel) {
                     Row {
                         Text(text = "⚙️", fontSize = 20.sp)
                         androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(8.dp))
-                        Text(selectedFile, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis)
+                        Text(selectedFile, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -190,7 +189,7 @@ fun PropertyRow(entry: BuildPropEntry, onValueChange: (String) -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(
-                modifier = Modifier.weight(1f).minWidth(0.dp),
+                modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 if (editMode) {
@@ -203,7 +202,7 @@ fun PropertyRow(entry: BuildPropEntry, onValueChange: (String) -> Unit) {
                     )
                 } else {
                     Text(entry.key, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
-                    Text(entry.value, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis)
+                    Text(entry.value, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             if (entry.comment != null) {

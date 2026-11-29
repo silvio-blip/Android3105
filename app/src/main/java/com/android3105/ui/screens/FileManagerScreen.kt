@@ -2,7 +2,6 @@ package com.android3105.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.minWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -66,7 +64,7 @@ fun FileManagerScreen(viewModel: FileManagerViewModel) {
     ) {
         TopAppBar(
             modifier = Modifier.fillMaxWidth(),
-            title = { Text(currentPath, fontSize = 18.sp, maxLines = 1, overflow = androidx.compose.ui.text.TextOverflow.Ellipsis) },
+            title = { Text(currentPath, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             navigationIcon = {
                 if (currentPath != "/data/data") {
                     androidx.compose.material3.IconButton(onClick = { viewModel.navigateUp() }) {
@@ -206,10 +204,7 @@ fun FileRow(
             .fillMaxWidth()
             .padding(horizontal = 0.dp)
             .background(if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest)
-            .combinedClickable(
-                onClick = { onClick() },
-                onLongClick = { onLongClick() }
-            )
+            .clickable { onClick() }
     ) {
         Row(
             modifier = Modifier
@@ -224,7 +219,7 @@ fun FileRow(
             )
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(16.dp))
             Column(
-                modifier = Modifier.weight(1f).minWidth(0.dp),
+                modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(
@@ -233,7 +228,7 @@ fun FileRow(
                     fontWeight = if (file.isDirectory) FontWeight.Medium else FontWeight.Normal,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
-                    overflow = androidx.compose.ui.text.TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     "${if (file.isDirectory) "DIR" else formatSize(file.size)}  •  ${file.permissions}  ${file.owner}:${file.group}",
