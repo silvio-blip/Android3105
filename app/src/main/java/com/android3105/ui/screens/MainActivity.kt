@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -134,10 +135,8 @@ fun MainScreen(
                 modifier = Modifier
                     .width(drawerWidth)
                     .fillMaxHeight()
-                    .graphicsLayer { 
-                        translationX = animatedOffsetX
-                        zIndex = 1f 
-                    }
+                    .graphicsLayer { translationX = animatedOffsetX }
+                    .zIndex(1f)
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             ) {
                 AppDrawer(
