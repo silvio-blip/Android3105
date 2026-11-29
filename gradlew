@@ -41,6 +41,10 @@ case "`uname`" in
     ;;
 esac
 
+# Determine the directory this script is in
+APP_HOME=`dirname "$0"`
+APP_HOME=`cd "$APP_HOME" && pwd`
+
 CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 
 # Determine the Java command to use to start the JVM.
